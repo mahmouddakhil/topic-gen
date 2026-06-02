@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>دقيقة على الهواء — مولّد مواضيع التصوير والإعلام وصناعة المحتوى</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0c0e;
+    --bg-2:#111317;
+    --panel:#15171c;
+    --panel-2:#1b1e24;
+    --line:#262a31;
+    --ink:#f4f1ea;
+    --muted:#9aa0ab;
+    --amber:#ff9248;
+    --amber-soft:#ffb47a;
+    --teal:#34d6c4;
+    --teal-soft:#7fe9dd;
+    --rec:#ff4d4d;
+    --r:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    min-height:100%;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    position:relative;
+  }
+  /* atmosphere */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(900px 600px at 82% -8%, rgba(255,146,72,.16), transparent 60%),
+      radial-gradient(800px 600px at 8% 108%, rgba(52,214,196,.13), transparent 60%),
+      linear-gradient(180deg,#0b0c0e 0%,#0d0f12 100%);
+  }
+  /* film grain */
+  body::after{
+    content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .wrap{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:34px 20px 70px}
+
+  /* header */
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px;
+    animation:fadeUp .7s both}
+  .brand{display:flex;align-items:center;gap:13px}
+  .lens{width:46px;height:46px;border-radius:50%;flex:0 0 auto;position:relative;
+    background:radial-gradient(circle at 34% 34%,#2a2e36,#0c0d10 70%);
+    box-shadow:inset 0 0 0 2px #34373f, 0 6px 20px rgba(0,0,0,.5)}
+  .lens::before{content:"";position:absolute;inset:11px;border-radius:50%;
+    background:radial-gradient(circle at 38% 36%, var(--teal-soft), var(--teal) 35%, #0a3b37 75%);
+    box-shadow:inset 0 0 8px rgba(0,0,0,.6)}
+  .lens::after{content:"";position:absolute;top:14px;left:15px;width:8px;height:8px;border-radius:50%;
+    background:rgba(255,255,255,.85);filter:blur(.4px)}
+  .brand h1{font-family:"Reem Kufi",serif;font-weight:700;font-size:1.42rem;letter-spacing:.5px;line-height:1.2}
+  .brand h1 span{color:var(--amber)}
+  .brand p{color:var(--muted);font-size:.82rem;margin-top:1px}
+  .onair{display:flex;align-items:center;gap:8px;border:1px solid var(--line);
+    padding:7px 13px;border-radius:30px;font-family:"IBM Plex Mono",monospace;font-size:.72rem;
+    color:var(--muted);letter-spacing:1px;background:rgba(255,255,255,.02)}
+  .onair .dot{width:9px;height:9px;border-radius:50%;background:#444;transition:.3s}
+  .onair.live .dot{background:var(--rec);box-shadow:0 0 0 0 rgba(255,77,77,.7);animation:pulse 1.4s infinite}
+  .onair.live{color:var(--rec);border-color:rgba(255,77,77,.35)}
+
+  /* category section */
+  .label{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:2px;
+    color:var(--muted);text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+  .label::after{content:"";flex:1;height:1px;background:var(--line)}
+  .cats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px;animation:fadeUp .7s .08s both}
+  .cat{cursor:pointer;border:1px solid var(--line);background:var(--panel);
+    color:var(--muted);padding:10px 16px;border-radius:12px;font-size:.92rem;font-weight:500;
+    display:flex;align-items:center;gap:8px;transition:.22s ease;user-select:none}
+  .cat .ic{font-size:1.05rem;line-height:1}
+  .cat:hover{border-color:#3a3f48;color:var(--ink);transform:translateY(-2px)}
+  .cat.active{background:linear-gradient(135deg,var(--amber),#ff7a2e);color:#1a1206;
+    border-color:transparent;font-weight:600;box-shadow:0 8px 22px -8px rgba(255,146,72,.6)}
+  .cat.active.t{background:linear-gradient(135deg,var(--teal),#1fb8a8);color:#04201d;
+    box-shadow:0 8px 22px -8px rgba(52,214,196,.6)}
+
+  /* stage / topic card */
+  .stage{position:relative;border-radius:24px;padding:46px 30px 40px;margin-bottom:26px;
+    background:linear-gradient(180deg,var(--panel) 0%,var(--bg-2) 100%);
+    border:1px solid var(--line);min-height:230px;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;overflow:hidden;
+    animation:fadeUp .7s .16s both}
+  /* viewfinder corner brackets */
+  .stage .corner{position:absolute;width:28px;height:28px;border:2px solid var(--teal);opacity:.55}
+  .stage .c1{top:16px;right:16px;border-left:0;border-bottom:0;border-radius:0 6px 0 0}
+  .stage .c2{top:16px;left:16px;border-right:0;border-bottom:0;border-radius:6px 0 0 0}
+  .stage .c3{bottom:16px;right:16px;border-left:0;border-top:0;border-radius:0 0 6px 0}
+  .stage .c4{bottom:16px;left:16px;border-right:0;border-top:0;border-radius:0 0 0 6px}
+  .stage .tc{position:absolute;top:18px;left:50%;transform:translateX(-50%);
+    font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:2px;color:var(--muted);opacity:.6}
+
+  .kicker{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:2px;
+    color:var(--amber);text-transform:uppercase;margin-bottom:14px;min-height:14px}
+  .topic{font-family:"Reem Kufi",serif;font-weight:700;font-size:clamp(1.7rem,5.4vw,2.7rem);
+    line-height:1.32;max-width:640px}
+  .topic-en{font-family:"IBM Plex Mono",monospace;color:var(--muted);font-size:.86rem;
+    letter-spacing:.5px;margin-top:12px;direction:ltr;min-height:18px}
+  .topic.shuffle{color:var(--muted);opacity:.85}
+
+  .placeholder .topic{color:var(--muted);font-weight:500;font-size:clamp(1.3rem,4vw,1.7rem)}
+
+  /* explanation */
+  .explain-btn{margin-top:26px;background:transparent;border:1px dashed #3a3f48;
+    color:var(--teal-soft);padding:11px 20px;border-radius:12px;cursor:pointer;font-family:inherit;
+    font-size:.9rem;font-weight:500;transition:.2s;display:inline-flex;align-items:center;gap:8px}
+  .explain-btn:hover{border-color:var(--teal);background:rgba(52,214,196,.06)}
+  .explain{max-height:0;overflow:hidden;transition:max-height .5s ease,opacity .4s ease,margin .4s;
+    opacity:0;width:100%;max-width:620px}
+  .explain.open{max-height:420px;opacity:1;margin-top:22px}
+  .explain-inner{background:rgba(52,214,196,.05);border:1px solid rgba(52,214,196,.22);
+    border-radius:14px;padding:18px 20px;text-align:right}
+  .explain-inner h4{font-family:"Reem Kufi",serif;font-size:1rem;color:var(--teal-soft);
+    margin-bottom:7px;display:flex;align-items:center;gap:8px}
+  .explain-inner p{font-size:.97rem;color:#dcdfe5;line-height:1.85}
+
+  /* controls grid */
+  .controls{display:grid;grid-template-columns:1fr 320px;gap:20px;animation:fadeUp .7s .24s both}
+  @media(max-width:720px){.controls{grid-template-columns:1fr}}
+
+  .gen-card,.timer-card{background:var(--panel);border:1px solid var(--line);
+    border-radius:var(--r);padding:22px}
+  .gen-card{display:flex;flex-direction:column;justify-content:center;gap:14px}
+  .gen-card .hint{color:var(--muted);font-size:.86rem}
+  .btn{cursor:pointer;border:0;font-family:inherit;font-weight:600;border-radius:13px;
+    transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+  .btn-main{background:linear-gradient(135deg,var(--amber),#ff7322);color:#1a1206;
+    padding:15px 18px;font-size:1.05rem;box-shadow:0 10px 26px -10px rgba(255,146,72,.65)}
+  .btn-main:hover{transform:translateY(-2px);box-shadow:0 14px 30px -10px rgba(255,146,72,.75)}
+  .btn-main:active{transform:translateY(0)}
+  .btn-ghost{background:var(--panel-2);color:var(--ink);border:1px solid var(--line);
+    padding:12px 16px;font-size:.92rem;font-weight:500}
+  .btn-ghost:hover{border-color:#3a3f48;background:#22262d}
+
+  /* timer */
+  .timer-card{display:flex;flex-direction:column;align-items:center;gap:14px}
+  .ring-wrap{position:relative;width:172px;height:172px}
+  .ring-wrap svg{transform:rotate(-90deg);width:100%;height:100%}
+  .ring-bg{fill:none;stroke:var(--line);stroke-width:9}
+  .ring-fg{fill:none;stroke-width:9;stroke-linecap:round;
+    stroke-dasharray:471;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear}
+  .ring-center{position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:2px}
+  .time{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:2.5rem;letter-spacing:2px}
+  .time-lbl{font-family:"IBM Plex Mono",monospace;font-size:.62rem;letter-spacing:2px;color:var(--muted);
+    display:flex;align-items:center;gap:6px}
+  .rec-dot{width:8px;height:8px;border-radius:50%;background:#444;transition:.3s}
+  .running .rec-dot{background:var(--rec);animation:pulse 1.2s infinite}
+  .running .time{color:var(--amber-soft)}
+  .finished .time{color:var(--rec)}
+  .finished .ring-wrap{animation:flash .5s 3}
+  .timer-btns{display:flex;gap:10px;width:100%}
+  .timer-btns .btn{flex:1;padding:11px}
+  .btn-start{background:var(--teal);color:#04201d;font-weight:600}
+  .btn-start:hover{background:var(--teal-soft)}
+  .btn-reset{background:var(--panel-2);color:var(--muted);border:1px solid var(--line)}
+  .btn-reset:hover{color:var(--ink);border-color:#3a3f48}
+
+  footer{text-align:center;color:var(--muted);font-size:.78rem;margin-top:42px;
+    font-family:"IBM Plex Mono",monospace;letter-spacing:1px}
+  footer span{color:var(--amber)}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,77,77,.6)}70%{box-shadow:0 0 0 9px rgba(255,77,77,0)}100%{box-shadow:0 0 0 0 rgba(255,77,77,0)}}
+  @keyframes flash{0%,100%{opacity:1}50%{opacity:.35}}
+  @keyframes pop{0%{transform:scale(.97);opacity:.4}100%{transform:scale(1);opacity:1}}
+  .pop{animation:pop .35s ease}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <div class="lens" aria-hidden="true"></div>
+      <div>
+        <h1>دقيقة <span>على الهواء</span></h1>
+        <p>تحدّث دقيقة واحدة عن مصطلح في التصوير والإعلام وصناعة المحتوى</p>
+      </div>
+    </div>
+    <div class="onair" id="onair"><span class="dot"></span>OFF AIR</div>
+  </header>
+
+  <div class="label">اختر المجال</div>
+  <div class="cats" id="cats"></div>
+
+  <div class="stage placeholder" id="stage">
+    <span class="corner c1"></span><span class="corner c2"></span>
+    <span class="corner c3"></span><span class="corner c4"></span>
+    <span class="tc" id="tc">REC · 00:00:00 · 24fps</span>
+    <div class="kicker" id="kicker"></div>
+    <div class="topic" id="topic">اختر مجالاً ثم اضغط «اختر لي موضوعاً»</div>
+    <div class="topic-en" id="topicEn"></div>
+    <button class="explain-btn" id="explainBtn" style="display:none">
+      <span>؟</span> لا أعرف المصطلح — اشرحه لي
+    </button>
+    <div class="explain" id="explain">
+      <div class="explain-inner">
+        <h4>الشرح المختصر</h4>
+        <p id="explainText"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="gen-card">
+      <button class="btn btn-main" id="genBtn">🎲 اختر لي موضوعاً</button>
+      <button class="btn btn-ghost" id="nextBtn" style="display:none">↻ موضوع آخر</button>
+      <p class="hint" id="hint">سيتم اختيار موضوع عشوائي من المجال المحدد لتتحدث عنه دقيقة كاملة.</p>
+    </div>
+
+    <div class="timer-card" id="timerCard">
+      <div class="ring-wrap">
+        <svg viewBox="0 0 172 172">
+          <defs>
+            <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ff9248"/>
+              <stop offset="100%" stop-color="#34d6c4"/>
+            </linearGradient>
+          </defs>
+          <circle class="ring-bg" cx="86" cy="86" r="75"/>
+          <circle class="ring-fg" id="ring" cx="86" cy="86" r="75" stroke="url(#grad)"/>
+        </svg>
+        <div class="ring-center">
+          <div class="time" id="time">01:00</div>
+          <div class="time-lbl"><span class="rec-dot"></span><span id="timeLbl">جاهز</span></div>
+        </div>
+      </div>
+      <div class="timer-btns">
+        <button class="btn btn-start" id="startBtn">ابدأ</button>
+        <button class="btn btn-reset" id="resetBtn">صفّر</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>دقيقة على الهواء — أداة تدريب على الارتجال · <span>صُمّمت لمحترفي الإعلام</span></footer>
+</div>
+
+<script>
+/* ===== بنك المواضيع ===== */
+const DATA = {
+  photo: { label:"التصوير", ic:"📷", t:false, topics:[
+    {ar:"قاعدة الـ180 درجة", en:"180° Rule", ex:"خطٌ وهمي بين شخصين أو عنصرين، الكاميرا تبقى على جهة واحدة منه طوال المشهد. لو عبرتَه فجأة، تنقلب اتجاهات النظر ويشعر المشاهد أن الشخصين تبادلا أماكنهما — فيضيع الإحساس بالمكان."},
+    {ar:"مثلث التعريض الضوئي", en:"Exposure Triangle", ex:"ثلاثة عناصر تتحكم بكمية الضوء في الصورة: فتحة العدسة، سرعة الغالق، والـISO. تغيّر واحداً وعليك أن تعوّض بالآخرين. إتقان العلاقة بينها هو الفرق بين صورة مضبوطة وأخرى محروقة أو مظلمة."},
+    {ar:"عمق الميدان", en:"Depth of Field", ex:"المسافة التي تبقى فيها العناصر حادة وواضحة. عمق ضحل يعزل الموضوع عن الخلفية ويوجّه العين إليه، وعمق واسع يبقي كل شيء حاداً — مفيد للمناظر والمشاهد التفصيلية."},
+    {ar:"قاعدة الأثلاث", en:"Rule of Thirds", ex:"قسّم الكادر إلى تسعة مربعات بخطين أفقيين وخطين عموديين، وضع العنصر المهم على أحد التقاطعات. النتيجة تكوين متوازن وأكثر جاذبية من وضع الموضوع في المنتصف دائماً."},
+    {ar:"توازن اللون الأبيض", en:"White Balance", ex:"ضبط الكاميرا لتقرأ الأبيض أبيضَ مهما كان مصدر الإضاءة. خطأ بسيط فيه يجعل المشهد مائلاً للأزرق البارد أو البرتقالي الدافئ — وهو أحد أكثر أسباب «الصورة الهاوية» شيوعاً."},
+    {ar:"الإضاءة الثلاثية", en:"Three-Point Lighting", ex:"أساس إضاءة الوجه: ضوء رئيسي يصنع الشكل، ضوء ملء يخفّف الظلال، وضوء خلفي يفصل الشخص عن الخلفية. ثلاثة مصادر فقط تكفي لإنتاج صورة سينمائية محترمة."},
+    {ar:"الساعة الذهبية والساعة الزرقاء", en:"Golden / Blue Hour", ex:"الذهبية بعد الشروق وقبل الغروب: ضوء دافئ ناعم وظلال طويلة. الزرقاء بعد الغروب مباشرة: لون أزرق هادئ يمنح المشاهد المدينية رونقاً. توقيت لا يُشترى بالمعدات."},
+    {ar:"البعد البؤري واختيار العدسة", en:"Focal Length", ex:"العدسة الواسعة (مثلاً 24مم) تضخّم العمق وتناسب الأماكن، والعدسة الطويلة (85مم وما فوق) تضغط المسافات وتُجمّل الوجوه. اختيار البعد البؤري قرار سردي لا تقني فقط."},
+    {ar:"البوكيه والعزل", en:"Bokeh", ex:"تلك الدوائر الناعمة في خلفية خارج التركيز. تنتج عن فتحة عدسة واسعة وعمق ميدان ضحل، وتُستخدم لعزل البطل بصرياً وإعطاء الصورة طابعاً حالماً."},
+    {ar:"المدى الديناميكي والـHDR", en:"Dynamic Range", ex:"قدرة الحساس على التقاط التفاصيل في أحلك الظلال وأسطع الإضاءات في الوقت نفسه. مدى ديناميكي عالٍ يمنحك مرونة في المعالجة ويمنع «حرق» السماء أو فقدان تفاصيل الظل."},
+    {ar:"حركة الكاميرا: بان وتيلت وتراك", en:"Pan / Tilt / Track", ex:"البان دوران أفقي، التيلت دوران عمودي، والتراك انتقال الكاميرا فعلياً مع الحركة. كل حركة لها وظيفة سردية — والحركة بلا سبب تشتت بدل أن تخدم."},
+    {ar:"الفلاتر ND", en:"ND Filters", ex:"نظارات شمسية للعدسة. تقلّل كمية الضوء الداخل دون التأثير على اللون، فتتيح لك فتحة واسعة أو سرعة غالق منخفضة في وضح النهار للحصول على الإحساس السينمائي."},
+    {ar:"قاعدة 180 لسرعة الغالق", en:"180° Shutter Rule", ex:"لإحساس حركة طبيعي في الفيديو، اجعل سرعة الغالق ضعف معدل الإطارات (24 إطاراً = 1/48). أعلى منها تصبح الحركة متقطّعة، وأقل منها ضبابية أكثر من اللازم."},
+    {ar:"الخطوط الموجِّهة", en:"Leading Lines", ex:"خطوط في المشهد — طريق، جسر، سياج — تقود عين المشاهد نحو الموضوع الرئيسي. أداة تكوين بسيطة تمنح الصورة عمقاً واتجاهاً واضحاً."},
+    {ar:"الإطار داخل الإطار", en:"Frame Within a Frame", ex:"استخدام نافذة أو باب أو قوس لتأطير الموضوع داخل الكادر. يضيف طبقات وعمقاً ويركّز الانتباه دون أي معالجة لاحقة."},
+    {ar:"لقطة التأسيس", en:"Establishing Shot", ex:"اللقطة الواسعة التي تفتح المشهد وتخبر المشاهد: أين نحن؟ متى؟ ما الجو العام؟ تمنح السياق قبل الدخول في التفاصيل القريبة."},
+    {ar:"زوايا التصوير: المنخفضة والمرتفعة", en:"Camera Angles", ex:"الزاوية المنخفضة تمنح الموضوع قوة وهيبة، والمرتفعة تُشعر بالضعف أو تعطي نظرة شاملة. ارتفاع الكاميرا قرار عاطفي قبل أن يكون تقنياً."},
+    {ar:"الـRAW مقابل JPEG", en:"RAW vs JPEG", ex:"الـRAW يحفظ كل بيانات الحساس فيمنحك مرونة هائلة في المعالجة لكن بحجم كبير. الـJPEG معالَج وجاهز وخفيف لكنه يحدّ من قدرتك على التعديل لاحقاً."},
+    {ar:"تدرّج الألوان والـLUT", en:"Color Grading / LUT", ex:"المعالجة التي تمنح اللقطة هويتها البصرية ومزاجها. الـLUT وصفة لون جاهزة تُطبَّق كنقطة بداية، لكن التدرّج الحقيقي يحتاج يداً تضبطه على كل لقطة."},
+    {ar:"التثبيت: جيمبل أم حامل", en:"Stabilization", ex:"الجيمبل يمنح حركة انسيابية أثناء المشي، والحامل الثلاثي يمنح ثباتاً تاماً للقطات الساكنة. واليد الحرة تمنح إحساساً واقعياً متوتراً — كل خيار يقول شيئاً."},
+  ]},
+  edit: { label:"المونتاج", ic:"✂️", t:true, topics:[
+    {ar:"القطع على الحركة", en:"Cut on Action", ex:"إخفاء القطع داخل حركة جارية — يد تُفتح باباً، شخص يلتفت. لأن عين المشاهد منشغلة بالحركة، يمرّ الانتقال بسلاسة دون أن يلاحظه."},
+    {ar:"الـJ-cut والـL-cut", en:"J-cut / L-cut", ex:"في الـJ-cut يسبق الصوتُ الصورة، وفي الـL-cut يستمر صوت المشهد السابق فوق الصورة الجديدة. الأداة السرّية لجعل الحوار والمونتاج يتنفّسان طبيعياً."},
+    {ar:"المونتاج المتوازي", en:"Cross-Cutting", ex:"التنقل بين حدثين يقعان في الوقت نفسه في مكانين مختلفين. يبني التوتر ويربط خطّي السرد، وهو عماد مشاهد التشويق والمطاردة."},
+    {ar:"الـJump Cut", en:"Jump Cut", ex:"قطع داخل اللقطة نفسها يحذف جزءاً من الزمن فتقفز الصورة. كان عيباً، ثم صار أسلوباً مميزاً لمحتوى يوتيوب لتسريع الإيقاع وإزالة الفراغات."},
+    {ar:"الانتقال المتطابق", en:"Match Cut", ex:"الانتقال بين لقطتين يجمعهما شكل أو حركة أو فكرة متشابهة. أحد أكثر الانتقالات أناقة لأنه يربط بين عالمين بصرياً ودلالياً في لحظة."},
+    {ar:"إيقاع المونتاج", en:"Pacing", ex:"سرعة تتابع اللقطات وطول كل منها. قطعات قصيرة سريعة ترفع الطاقة والتوتر، ولقطات طويلة تمنح تأملاً وثقلاً. الإيقاع هو نبض المشهد."},
+    {ar:"الـB-roll", en:"B-Roll", ex:"لقطات تكميلية تُغطّي الحديث الرئيسي: تفاصيل، أجواء، أيدٍ تعمل. تُخفي القطعات، تثري السرد بصرياً، وتمنحك حرية في التحرير."},
+    {ar:"تأثير كوليشوف", en:"Kuleshov Effect", ex:"المعنى يتولّد من تتابع اللقطات لا من اللقطة وحدها. وجهٌ محايد بعد طبق طعام يبدو جائعاً، وبعد نعش يبدو حزيناً — المونتاج يصنع العاطفة."},
+    {ar:"تصحيح الألوان مقابل تدرّجها", en:"Correction vs Grading", ex:"التصحيح يضبط اللقطة لتبدو طبيعية ومتطابقة مع غيرها، والتدرّج يضيف المزاج والهوية البصرية. الأول علم، والثاني فن — وكلاهما لازم."},
+    {ar:"الـSmash Cut", en:"Smash Cut", ex:"قطع مفاجئ وحاد بين مشهدين متناقضين تماماً — هدوء ثم انفجار. صدمة مقصودة توقظ المشاهد وتخلق تأثيراً درامياً أو كوميدياً."},
+    {ar:"الـCutaway", en:"Cutaway", ex:"لقطة قصيرة تبتعد عن الحدث الرئيسي ثم تعود إليه. تخفي القطعات، تضغط الزمن، وتمنح المشاهد سياقاً إضافياً دون مقاطعة التدفق."},
+    {ar:"تطابق المشاهد (الكونتينيوتي)", en:"Continuity", ex:"الحفاظ على اتساق التفاصيل بين اللقطات: الملابس، مستوى الكأس، اتجاه النظر. خطأ صغير فيها يكسر الإيهام ويُخرج المشاهد من القصة."},
+    {ar:"المزج الصوتي والميكساج", en:"Audio Mixing", ex:"موازنة مستويات الحوار والموسيقى والمؤثرات بحيث لا يطغى عنصر على آخر. الصوت السيئ يُفقد الجمهور أسرع من الصورة السيئة بكثير."},
+    {ar:"القطع على الإيقاع الموسيقي", en:"Cutting to the Beat", ex:"مزامنة القطعات مع ضربات الموسيقى. يمنح المونتاج نبضاً وحيوية ويجعل التتابع يبدو مقصوداً ومُتقَناً — أساس فيديوهات الريلز السريعة."},
+    {ar:"إعادة التأطير العمودي", en:"Reframing 9:16", ex:"تحويل لقطة أفقية إلى عمودية للمنصات الاجتماعية. لا يكفي القصّ — يجب إعادة تكوين الكادر حول العنصر المهم في كل لقطة."},
+    {ar:"الـMontage التتابعي", en:"Montage Sequence", ex:"سلسلة لقطات قصيرة تضغط زمناً طويلاً في ثوانٍ — تدريب، رحلة، بناء. تُخبر قصة كاملة دون حوار، غالباً فوق موسيقى."},
+    {ar:"الـProxy والـTimeline", en:"Proxy Editing", ex:"التحرير على نسخ منخفضة الدقة من اللقطات الثقيلة لتسريع العمل، ثم الربط بالملفات الأصلية عند التصدير. حلّ عملي للمشاريع الضخمة على أجهزة محدودة."},
+    {ar:"الانتقالات: متى ولماذا", en:"Transitions", ex:"القطع المباشر هو الأصل، والانتقالات الأخرى (تلاشٍ، مسح) لها معانٍ: التلاشي للأسود ينهي فصلاً. الإفراط في المؤثرات علامة هواية لا احتراف."},
+    {ar:"الـSplit Edit (التداخل)", en:"Split / Overlap Edit", ex:"عدم تزامن قطع الصوت مع قطع الصورة. يجعل الانتقالات أكثر سلاسة وطبيعية ويمنع الإحساس بأن كل عنصر يُقطع دفعة واحدة بشكل ميكانيكي."},
+    {ar:"الـMatch on Eyeline", en:"Eyeline Match", ex:"حين ينظر شخص خارج الكادر، تأتي اللقطة التالية لتُظهر ما ينظر إليه. ترتيب طبيعي يربط نظرة الشخصية بالعالم من حولها ويبني المكان."},
+  ]},
+  content: { label:"صناعة المحتوى", ic:"📱", t:false, topics:[
+    {ar:"الهوك (الخطّاف)", en:"The Hook", ex:"أول ثلاث ثوانٍ التي تقرّر إن كان المشاهد سيبقى أو يمرّر. جملة، صورة، أو سؤال يكسر التمرير ويفتح فجوة فضول لا تُغلق إلا بالمتابعة."},
+    {ar:"خوارزمية التوصية", en:"Recommendation Algorithm", ex:"النظام الذي يقرر ما يُعرض على مَن. لا يكافئ المتابعين بل الإشارات: مدة المشاهدة، إعادة المشاهدة، الحفظ، المشاركة. تفهمه = تصنع له لا ضده."},
+    {ar:"معدل الاحتفاظ", en:"Retention Rate", ex:"نسبة المشاهدين الذين يبقون حتى نهاية الفيديو. أهم مؤشر للمنصات؛ هبوط حاد في ثانية معينة يخبرك بالضبط أين فقدتَ جمهورك."},
+    {ar:"اقتصاد الانتباه", en:"Attention Economy", ex:"حين يكون انتباه الناس هو السلعة النادرة، تتنافس كل المنصات على ثوانٍ من تركيزك. كل محتوى يُصمَّم ليأسر الانتباه — وهذا يفسّر شكل الإنترنت اليوم."},
+    {ar:"كسر النمط", en:"Pattern Interrupt", ex:"عنصر مفاجئ — حركة، قطع، تغيّر صوت — يُعيد انتباه المشاهد قبل أن يملّ. يُوضَع كل بضع ثوانٍ ليحافظ على معدل الاحتفاظ مرتفعاً."},
+    {ar:"الدعوة لاتخاذ إجراء (CTA)", en:"Call to Action", ex:"التوجيه الصريح لما تريده من المشاهد: تابع، احفظ، شارك رأيك. المحتوى بلا CTA واضح يهدر التفاعل الذي بناه بنفسه."},
+    {ar:"أعمدة المحتوى", en:"Content Pillars", ex:"٣ إلى ٥ مواضيع أساسية تدور حولها كل منشوراتك. تمنح حسابك هوية واضحة، تسهّل التخطيط، وتجعل الجمهور يعرف ما يتوقعه منك."},
+    {ar:"إعادة توظيف المحتوى", en:"Repurposing", ex:"تحويل قطعة محتوى واحدة إلى صيغ متعددة: مقطع طويل يصير عدة ريلز ومنشورات واقتباسات. أذكى طريقة لمضاعفة الإنتاج دون مضاعفة الجهد."},
+    {ar:"التريند جاكينغ", en:"Trend Jacking", ex:"ركوب موجة رائجة — صوت، تحدٍّ، حدث — وربطها بمجالك. توقيت سريع وزاوية ذكية يمنحانك وصولاً مجانياً، لكن المتأخر يبدو مقلّداً."},
+    {ar:"المحتوى العمودي 9:16", en:"Vertical 9:16", ex:"الصيغة التي تملأ شاشة الهاتف وتسيطر على ريلز وتيك توك وشورتس. التفكير عمودياً منذ التصوير لا قصّاً لاحقاً هو ما يفرق المحترف عن الهاوي."},
+    {ar:"اللووب (الفيديو المغلق)", en:"The Loop", ex:"إنهاء الفيديو بطريقة تتصل ببدايته فيُعاد تلقائياً دون أن يشعر المشاهد. يضاعف مدة المشاهدة ويُرسل إشارة قوية للخوارزمية."},
+    {ar:"الثَمبنيل والتأطير المصغّر", en:"Thumbnail", ex:"الصورة المصغّرة التي تبيع الفيديو قبل تشغيله. وجه بتعبير واضح، نص قصير، وتباين عالٍ — هي الإعلان الذي يقرر نسبة النقر."},
+    {ar:"الشادو بان", en:"Shadow Ban", ex:"تقييد خفي لوصول حسابك دون إشعار. أسبابه غالباً: محتوى مخالف، روابط خارجية، أو سلوك يشبه السبام. تشخيصه صعب وعلاجه يبدأ بمراجعة آخر منشوراتك."},
+    {ar:"المحتوى من صنع المستخدم (UGC)", en:"UGC", ex:"محتوى ينتجه مستخدمون عاديون عن منتج أو علامة، بأسلوب أصيل غير إعلاني. صار أهم أصول التسويق لأنه يبدو صادقاً أكثر من الإعلان المصقول."},
+    {ar:"مدة المشاهدة", en:"Watch Time", ex:"إجمالي الوقت الذي يقضيه الناس في محتواك. المنصات تكافئ المحتوى الذي يبقي المستخدم أطول، لذا فيديو متوسط يُشاهَد كاملاً قد يتفوق على فيديو رائع يُهجَر بسرعة."},
+    {ar:"الطُّعم التفاعلي مقابل القيمة", en:"Engagement Bait", ex:"حيل تستجدي التعليقات والإعجابات («اكتب نعم لو…»). ترفع الأرقام لحظياً لكن المنصات صارت تعاقبها. القيمة الحقيقية تبني تفاعلاً يدوم."},
+    {ar:"تحديد المكانة (Niche)", en:"Niche & Positioning", ex:"اختيار زاوية محددة تتميز بها بدل محاولة إرضاء الجميع. التخصص يبني جمهوراً مخلصاً ويجعل الخوارزمية تفهم لمن تعرضك بدقة."},
+    {ar:"الإنتاج بالدُفعات", en:"Batch Creation", ex:"تصوير وكتابة عدة قطع محتوى في جلسة واحدة بدل واحدة في كل مرة. يوفّر الوقت، يحافظ على الاتساق، ويحميك من ضغط النشر اليومي."},
+    {ar:"السرد القصير", en:"Micro-Storytelling", ex:"بناء قصة كاملة بقوس واضح — بداية وتوتر ونهاية — في أقل من دقيقة. السرّ أن المشاعر، لا المعلومات، هي ما يجعل المقطع يُشارَك."},
+    {ar:"الكابشن والسيو الاجتماعي", en:"Caption & Social SEO", ex:"النص المرافق صار قابلاً للبحث؛ كلمات مفتاحية ذكية في أول سطر تساعد المنصة على تصنيف محتواك وعرضه لمن يبحث عن موضوعك."},
+  ]},
+  media: { label:"الإعلام والصحافة", ic:"📺", t:true, topics:[
+    {ar:"الهرم المقلوب", en:"Inverted Pyramid", ex:"بنية الخبر الكلاسيكية: الأهم أولاً ثم الأقل أهمية تنازلياً. تتيح للقارئ فهم الجوهر من السطر الأول، وللمحرر القصّ من الأسفل دون خسارة المعنى."},
+    {ar:"الأسئلة الستة", en:"5W1H", ex:"مَن، ماذا، متى، أين، لماذا، وكيف. الإجابة عليها تضمن خبراً مكتملاً لا فجوات فيه. أداة تحرير أساسية للتأكد أنك لم تترك سؤالاً معلّقاً في ذهن المتلقي."},
+    {ar:"التحقق من المصادر", en:"Fact-Checking", ex:"التأكد من صحة المعلومة عبر مصدرين مستقلين على الأقل قبل النشر. في زمن السرعة، التحقق هو ما يفصل الصحافة عن الشائعة — وسمعتك تُبنى عليه."},
+    {ar:"حراسة البوابة", en:"Gatekeeping", ex:"دور المحرر في اختيار ما يُنشر وما يُحجب من سيل الأخبار. قرار التحرير هذا يشكّل ما يراه الجمهور — وهو مسؤولية أخلاقية قبل أن يكون مهنية."},
+    {ar:"قيم الخبر", en:"News Values", ex:"المعايير التي تجعل حدثاً يستحق التغطية: القرب، الأثر، التوقيت، الندرة، الصراع، الأهمية. فهمها يساعدك على تمييز الخبر الحقيقي عن مجرد الحدث."},
+    {ar:"المقطع الصوتي الجذاب", en:"Soundbite", ex:"عبارة قصيرة مكثّفة من حديث طويل تلخّص الموقف وتعلق في الذهن. اصطيادها في المقابلات مهارة، وصياغة سؤالك لانتزاعها مهارة أكبر."},
+    {ar:"وقفة المراسل", en:"Stand-up", ex:"ظهور المراسل أمام الكاميرا في موقع الحدث ليربط القصة بالمكان ويضيف مصداقية. تحتاج إلقاءً واثقاً وخلفية تخدم الرواية لا تشتت عنها."},
+    {ar:"الشريط السفلي", en:"Lower Third", ex:"الشريط الذي يظهر أسفل الشاشة باسم المتحدث وصفته أو عنوان الخبر. يجب أن يكون موجزاً، دقيقاً، وفي توقيت لا يقاطع الكلام المهم."},
+    {ar:"التأطير الإعلامي", en:"Framing", ex:"الزاوية التي تُقدَّم بها القصة، والتي توجّه فهم الجمهور لها. الحقائق نفسها قد تُروى بإطارين مختلفين تماماً — والوعي بذلك جزء من نزاهة المهنة."},
+    {ar:"ترتيب الأولويات", en:"Agenda Setting", ex:"قدرة الإعلام على تحديد ما يفكر فيه الناس عبر ما يختار إبرازه. لا يخبرنا بماذا نفكر، بل بأيّ المواضيع نفكر — وهي سلطة هائلة."},
+    {ar:"الحظر الزمني للنشر", en:"Embargo", ex:"اتفاق على عدم نشر معلومة قبل وقت محدد، يتيح للصحفيين الإعداد المسبق. كسره يضرّ بالثقة ويُغلق أبواب المصادر في وجهك مستقبلاً."},
+    {ar:"خارج التسجيل", en:"Off the Record", ex:"معلومة يقدمها المصدر بشرط عدم نسبها إليه أو نشرها. احترام هذا الاتفاق قاعدة مهنية مقدّسة — خرقها مرة واحدة يدمّر علاقاتك المصدرية كلها."},
+    {ar:"الخط التحريري", en:"Editorial Line", ex:"الهوية والقيم والمعايير التي تحكم ما تنشره المؤسسة وكيف. تمنح التغطية اتساقاً ومصداقية، وتُعرّف الجمهور بما يمثّله هذا المنبر."},
+    {ar:"العنوان الصحفي مقابل الكليك بيت", en:"Clickbait vs Headline", ex:"العنوان الصحفي يلخّص ويجذب بصدق، والكليك بيت يعد بما لا يفي به. الأول يبني ثقة طويلة الأمد، والثاني يكسب نقرة ويخسر قارئاً."},
+    {ar:"الديب فيك وتحديات المصداقية", en:"Deepfake", ex:"فيديو أو صوت مزيّف يُنتَج بالذكاء الاصطناعي بواقعية مرعبة. صار التحقق من أصالة المادة جزءاً أساسياً من عمل الصحفي قبل بثّ أي مقطع."},
+    {ar:"صحافة البيانات", en:"Data Journalism", ex:"بناء القصص الصحفية على تحليل مجموعات بيانات كبيرة بدل المصادر التقليدية فقط. تكشف أنماطاً لا تُرى بالعين وتمنح التحقيقات قوة الأرقام."},
+    {ar:"التحقق الرقمي (OSINT)", en:"OSINT Verification", ex:"استخدام مصادر مفتوحة — صور أقمار صناعية، بيانات مواقع، أرشيف — للتحقق من الأحداث وتحديد أماكنها وأوقاتها. صار أداة أساسية في تغطية الأزمات."},
+    {ar:"التليبرومبتر والإلقاء", en:"Teleprompter Delivery", ex:"القراءة من شاشة أمام العدسة مع الحفاظ على نبرة طبيعية وتواصل بصري. السرّ ليس في القراءة بل في جعلها تبدو حديثاً عفوياً غير مقروء."},
+    {ar:"الخبر العاجل والتدفق المباشر", en:"Breaking News", ex:"تغطية حدث آنيّ بمعلومات متغيرة لحظياً. التحدي: التوازن بين السرعة والدقة، وعدم نشر ما لم يُتحقق منه تحت ضغط المنافسة."},
+    {ar:"نماذج تمويل الإعلام والـPaywall", en:"Paywall & Funding", ex:"الجدار المدفوع الذي يحجب المحتوى خلف اشتراك. أحد حلول أزمة تمويل الصحافة، لكنه يطرح سؤالاً: هل تصير المعلومة الجيدة حكراً على من يدفع؟"},
+  ]},
+  ai: { label:"الذكاء الاصطناعي", ic:"🤖", t:false, topics:[
+    {ar:"الذكاء الاصطناعي التوليدي", en:"Generative AI", ex:"أنظمة تُنتج محتوى جديداً — نصاً، صورة، صوتاً، فيديو — بناءً على ما تعلّمته من بيانات ضخمة. غيّر صناعة المحتوى جذرياً وفتح أسئلة عن الأصالة والملكية."},
+    {ar:"هندسة الأوامر (Prompting)", en:"Prompt Engineering", ex:"فن صياغة التعليمات التي تُعطى للنموذج للحصول على أفضل نتيجة. وضوح السياق والدور والأمثلة يفرق بين مخرجات عامة وأخرى دقيقة احترافية."},
+    {ar:"النص إلى فيديو", en:"Text-to-Video", ex:"توليد مقاطع فيديو من وصف نصي مباشرة. تقنية تتطور بسرعة وتعد بإنتاج لقطات يصعب أو يستحيل تصويرها — مع تحديات في التحكم والاتساق."},
+    {ar:"النماذج اللغوية الكبيرة (LLM)", en:"LLM", ex:"نماذج دُرّبت على كميات هائلة من النصوص لتتنبأ بالكلمة التالية، فتجيد المحادثة والكتابة والتلخيص. هي المحرك خلف معظم أدوات الذكاء الاصطناعي النصية اليوم."},
+    {ar:"الهلوسة", en:"Hallucination", ex:"حين يختلق النموذج معلومة تبدو واثقة لكنها غير صحيحة. أخطر تحدٍّ في الاستخدام الإعلامي — لذا التحقق البشري من كل رقم واسم يبقى ضرورياً."},
+    {ar:"التحيّز في البيانات", en:"Data Bias", ex:"النموذج يرث تحيّزات بياناته التدريبية، فيكرّر تنميطات أو يهمّش فئات. الوعي بهذا أساسي عند استخدام أدوات الذكاء الاصطناعي في محتوى يصل لجمهور واسع."},
+    {ar:"استنساخ الصوت", en:"Voice Cloning", ex:"إنشاء نسخة رقمية من صوت شخص من عيّنة قصيرة. مفيد للتعليق والدبلجة، لكنه يفتح باب التزييف والاحتيال — ويستدعي ضوابط أخلاقية صارمة."},
+    {ar:"رفع الدقة (Upscaling)", en:"AI Upscaling", ex:"زيادة دقة الصور والفيديو القديم بالذكاء الاصطناعي عبر تخمين التفاصيل المفقودة. ينقذ أرشيفاً ثميناً، لكنه يضيف معلومات لم تكن موجودة فعلاً."},
+    {ar:"التعبئة التوليدية", en:"Generative Fill", ex:"إزالة عناصر من الصورة أو توسيع حوافها بمحتوى يولّده الذكاء الاصطناعي بشكل مقنع. يختصر ساعات تعديل، ويثير سؤال أمانة الصورة الصحفية."},
+    {ar:"المذيع الافتراضي (AI Avatar)", en:"AI Avatar", ex:"شخصية رقمية تقدّم المحتوى بوجه وصوت اصطناعيين. تُستخدم في الأخبار والتعليم، وتطرح نقاشاً حول الشفافية مع الجمهور والثقة."},
+    {ar:"نماذج الانتشار", en:"Diffusion Models", ex:"التقنية خلف توليد الصور: تبدأ من ضوضاء عشوائية وتنقّيها تدريجياً حتى تصل لصورة مطابقة للوصف. هي ما يشغّل معظم مولّدات الصور الشهيرة."},
+    {ar:"العلامة المائية الرقمية", en:"Synthetic Watermark", ex:"بصمة خفية تُضاف للمحتوى المولّد بالذكاء الاصطناعي ليمكن كشف مصدره. أداة ناشئة لمكافحة التضليل والحفاظ على ثقة الجمهور."},
+    {ar:"الترجمة والكابشن الآلي", en:"Auto-Captioning", ex:"تحويل الكلام إلى نص وترجمته تلقائياً. وفّر زمناً هائلاً في إنتاج المحتوى متعدد اللغات، لكن المراجعة البشرية تبقى ضرورية للمصطلحات والأسماء."},
+    {ar:"نافذة السياق والتوكِن", en:"Context Window & Tokens", ex:"التوكِن وحدة النص التي يعالجها النموذج، ونافذة السياق هي كمية النص التي يستطيع تذكّرها في الجلسة. فهمهما يفسّر لماذا «ينسى» النموذج أحياناً بداية المحادثة."},
+    {ar:"مساعدو التحرير الذكي", en:"AI Editing Assistants", ex:"أدوات تقصّ المقاطع، تزيل الصمت، وتقترح أفضل اللقطات تلقائياً. تسرّع المونتاج لكنها تحتاج عيناً بشرية لاتخاذ القرارات السردية الحاسمة."},
+    {ar:"حقوق الملكية والذكاء الاصطناعي", en:"AI Copyright", ex:"سؤال شائك: مَن يملك ما ينتجه الذكاء الاصطناعي، وهل دُرّب على أعمال محمية بحق؟ نقاش قانوني مفتوح يخصّ كل من يستخدم هذه الأدوات تجارياً."},
+    {ar:"محرك التوصية", en:"Recommendation Engine", ex:"نظام ذكاء اصطناعي يتنبأ بما يحبه المستخدم بناءً على سلوكه. هو ما يقرر ما يظهر في خلاصتك على كل منصة — وقوة تشكيله للرأي العام هائلة."},
+    {ar:"الروتوسكوب الآلي", en:"AI Rotoscoping", ex:"عزل عنصر عن خلفيته أو تتبّع حركته تلقائياً بالذكاء الاصطناعي. مهمة كانت تستغرق ساعات يدوية صارت تتم في دقائق، وتفتح إمكانات مونتاج جديدة."},
+    {ar:"الميديا الاصطناعية", en:"Synthetic Media", ex:"أي محتوى أُنتج أو عُدّل بالذكاء الاصطناعي. مصطلح جامع يشمل الديب فيك والأصوات والصور المولّدة، ويستدعي معايير جديدة للشفافية الإعلامية."},
+    {ar:"أخلاقيات الذكاء الاصطناعي في الإعلام", en:"AI Ethics in Media", ex:"الإطار الذي يحكم متى وكيف نستخدم هذه الأدوات: الشفافية مع الجمهور، التحقق، عدم التضليل. ليست رفاهية بل شرط بقاء لمصداقية المؤسسة الإعلامية."},
+  ]},
+  audio: { label:"الصوت", ic:"🎙️", t:true, topics:[
+    {ar:"الميكروفون اللاقط (Lavalier)", en:"Lavalier Mic", ex:"ميكروفون صغير يُثبَّت على الملابس قرب الفم، يلتقط صوتاً نظيفاً ويترك اليدين حرتين. خيار المراسلين والمقابلات حيث يجب إخفاء المعدات."},
+    {ar:"الشوتغن (Shotgun)", en:"Shotgun Mic", ex:"ميكروفون اتجاهي يلتقط الصوت من أمامه ويتجاهل الجوانب. مثالي للتصوير الميداني والدراما، يُمسَك على عمود خارج الكادر فوق المتحدث."},
+    {ar:"نبرة الغرفة (Room Tone)", en:"Room Tone", ex:"تسجيل دقيقة من صمت المكان قبل المغادرة. يبدو فارغاً لكنه ذهب في المونتاج: يملأ الفجوات ويجعل القطعات الصوتية تبدو متصلة وطبيعية."},
+    {ar:"أرضية الضوضاء", en:"Noise Floor", ex:"مستوى الضجيج الخلفي الثابت في أي تسجيل. كلما انخفض، كان الصوت أنظف. تسجيل بأرضية ضوضاء عالية يصعب إنقاذه مهما عالجته لاحقاً."},
+    {ar:"المعالجة الترددية (EQ)", en:"Equalization", ex:"رفع أو خفض ترددات معينة لتشكيل الصوت: تقليل الطنين، إبراز وضوح الكلام، أو تدفئة الموسيقى. أداة أساسية لجعل الحوار يُسمع بوضوح ونقاء."},
+    {ar:"الضغط الصوتي (Compression)", en:"Compression", ex:"تقليل الفارق بين أعلى وأخفض الأصوات لمستوى متوازن. يمنع المقاطع العالية من الإزعاج والمنخفضة من الاختفاء — سرّ الصوت الإذاعي المصقول."},
+    {ar:"الصوت المحيط (Nat Sound)", en:"Ambient / Nat Sound", ex:"أصوات البيئة الطبيعية: سوق، شارع، رياح. تمنح التقرير إحساساً بالمكان وتغمر المشاهد في الأجواء أكثر من أي وصف بالكلمات."},
+    {ar:"الفولي (Foley)", en:"Foley", ex:"إعادة تسجيل أصوات يومية — خطوات، أبواب، ملابس — يدوياً لمزامنتها مع الصورة. تمنح المشهد واقعية ملموسة لا تلتقطها الكاميرا غالباً."},
+    {ar:"تصميم الصوت", en:"Sound Design", ex:"بناء المشهد الصوتي كاملاً: مؤثرات، أجواء، طبقات. الصوت يصنع نصف الإحساس الدرامي — أحياناً ما تسمعه أقوى أثراً مما تراه."},
+    {ar:"المستويات والـ-12dB", en:"Audio Levels", ex:"ضبط قوة الإشارة بحيث تبقى الذروات حول -12dB بعيداً عن نقطة التشويه (0dB). صوت مرتفع جداً يتكسّر، ومنخفض جداً يرفع الضوضاء عند تكبيره."},
+    {ar:"التزامن الصوتي", en:"Audio Sync", ex:"مطابقة الصوت المسجَّل منفصلاً مع الصورة بدقة. أداة الكلاكيت أو الموجة الصوتية تساعد، وأي انزياح بسيط يكسر الإيهام ويزعج المشاهد."},
+    {ar:"الستيريو والمونو", en:"Stereo vs Mono", ex:"المونو قناة واحدة مناسبة للحوار والبثّ، والستيريو قناتان تمنحان اتساعاً وعمقاً مكانياً للموسيقى والأجواء. اختيار الصيغة يخدم نوع المحتوى."},
+    {ar:"الديناميكا الصوتية", en:"Dynamics", ex:"الفارق بين أهدأ وأعلى لحظة في المقطع. إدارتها بوعي تصنع التوتر والراحة — همسٌ يسبق صرخة أقوى من صراخ متواصل."},
+    {ar:"إزالة الضجيج", en:"Noise Reduction", ex:"تنظيف التسجيل من أزيز ثابت أو ضجيج خلفي عبر أدوات رقمية. مفيدة لكنها بحدود — الإفراط يجعل الصوت معدنياً مشوّهاً، والوقاية بتسجيل نظيف أفضل."},
+    {ar:"الميكساج النهائي", en:"Final Mix", ex:"الموازنة الختامية لكل عناصر الصوت قبل التصدير: حوار في المقدمة، موسيقى داعمة، مؤثرات في مكانها. اللمسة التي تجعل الإنتاج يبدو محترفاً متكاملاً."},
+  ]},
+};
+
+/* ===== الحالة ===== */
+let currentCat = null;
+let currentTopic = null;
+let shuffling = false;
+
+const $ = id => document.getElementById(id);
+const catsEl = $('cats'), stage = $('stage'), kicker = $('kicker'),
+      topicEl = $('topic'), topicEn = $('topicEn'), explainBtn = $('explainBtn'),
+      explain = $('explain'), explainText = $('explainText'),
+      genBtn = $('genBtn'), nextBtn = $('nextBtn'), hint = $('hint');
+
+/* بناء أزرار المجالات */
+Object.entries(DATA).forEach(([key,c],i)=>{
+  const b=document.createElement('div');
+  b.className='cat'+(c.t?' t-cat':'');
+  b.innerHTML=`<span class="ic">${c.ic}</span>${c.label}`;
+  b.onclick=()=>selectCat(key,b);
+  catsEl.appendChild(b);
+});
+
+function selectCat(key,el){
+  currentCat=key;
+  document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active','t'));
+  el.classList.add('active');
+  if(DATA[key].t) el.classList.add('t');
+  hint.textContent=`المجال: ${DATA[key].label} · ${DATA[key].topics.length} موضوعاً جاهزاً. اضغط لاختيار واحد عشوائي.`;
+}
+
+/* توليد موضوع مع تأثير «الخلط» */
+function generate(){
+  if(!currentCat){
+    hint.textContent='⚠️ اختر مجالاً أولاً من الأعلى.';
+    catsEl.style.animation='none'; void catsEl.offsetWidth;
+    catsEl.style.animation='flash .4s 2';
+    return;
+  }
+  if(shuffling) return;
+  shuffling=true;
+  closeExplain();
+  stage.classList.remove('placeholder');
+  explainBtn.style.display='none';
+  topicEn.textContent='';
+  kicker.textContent='جارٍ اختيار موضوعك…';
+  topicEl.classList.add('shuffle');
+
+  const list=DATA[currentCat].topics;
+  let ticks=0; const total=16;
+  const iv=setInterval(()=>{
+    const r=list[Math.floor(Math.random()*list.length)];
+    topicEl.textContent=r.ar;
+    ticks++;
+    if(ticks>=total){
+      clearInterval(iv);
+      const pick=list[Math.floor(Math.random()*list.length)];
+      currentTopic=pick;
+      topicEl.classList.remove('shuffle');
+      topicEl.textContent=pick.ar;
+      topicEl.classList.remove('pop'); void topicEl.offsetWidth; topicEl.classList.add('pop');
+      topicEn.textContent=pick.en;
+      kicker.textContent=`${DATA[currentCat].ic} ${DATA[currentCat].label} — تحدّث عنه ٦٠ ثانية`;
+      explainBtn.style.display='inline-flex';
+      nextBtn.style.display='inline-flex';
+      genBtn.innerHTML='🎲 موضوع جديد';
+      shuffling=false;
+      resetTimer();
+    }
+  },55);
+}
+
+function closeExplain(){
+  explain.classList.remove('open');
+  explainBtn.innerHTML='<span>؟</span> لا أعرف المصطلح — اشرحه لي';
+}
+explainBtn.onclick=()=>{
+  if(!currentTopic) return;
+  if(explain.classList.contains('open')){ closeExplain(); return; }
+  explainText.textContent=currentTopic.ex;
+  explain.classList.add('open');
+  explainBtn.innerHTML='<span>×</span> إخفاء الشرح';
+};
+genBtn.onclick=generate;
+nextBtn.onclick=generate;
+
+/* ===== المؤقّت ===== */
+const DUR=60, CIRC=2*Math.PI*75;
+let remaining=DUR, timerIv=null, state='ready';
+const ring=$('ring'), timeEl=$('time'), timeLbl=$('timeLbl'),
+      startBtn=$('startBtn'), timerCard=$('timerCard'), onair=$('onair');
+ring.style.strokeDasharray=CIRC;
+ring.style.strokeDashoffset=0;
+
+function fmt(s){const m=Math.floor(s/60),x=s%60;return `${String(m).padStart(2,'0')}:${String(x).padStart(2,'0')}`;}
+function paint(){
+  timeEl.textContent=fmt(remaining);
+  ring.style.strokeDashoffset=CIRC*(1-remaining/DUR);
+}
+function setState(s){
+  state=s;
+  timerCard.classList.remove('running','finished');
+  onair.classList.remove('live');
+  if(s==='running'){ timerCard.classList.add('running'); timeLbl.textContent='تسجيل'; startBtn.textContent='إيقاف'; onair.classList.add('live'); onair.innerHTML='<span class="dot"></span>ON AIR'; }
+  else if(s==='paused'){ timeLbl.textContent='متوقف'; startBtn.textContent='متابعة'; onair.innerHTML='<span class="dot"></span>PAUSED'; }
+  else if(s==='finished'){ timerCard.classList.add('finished'); timeLbl.textContent='انتهى الوقت'; startBtn.textContent='ابدأ'; onair.innerHTML='<span class="dot"></span>CUT'; }
+  else { timeLbl.textContent='جاهز'; startBtn.textContent='ابدأ'; onair.innerHTML='<span class="dot"></span>OFF AIR'; }
+}
+function tick(){
+  remaining--; paint();
+  if(remaining<=0){ clearInterval(timerIv); timerIv=null; setState('finished'); beep(); }
+}
+startBtn.onclick=()=>{
+  if(state==='running'){ clearInterval(timerIv); timerIv=null; setState('paused'); return; }
+  if(state==='finished'||remaining<=0){ remaining=DUR; paint(); }
+  setState('running');
+  timerIv=setInterval(tick,1000);
+};
+$('resetBtn').onclick=resetTimer;
+function resetTimer(){ clearInterval(timerIv); timerIv=null; remaining=DUR; paint(); setState('ready'); }
+
+/* صافرة نهاية الوقت */
+function beep(){
+  try{
+    const ctx=new (window.AudioContext||window.webkitAudioContext)();
+    [0,0.18,0.36].forEach((t,i)=>{
+      const o=ctx.createOscillator(), g=ctx.createGain();
+      o.frequency.value=i===2?660:880; o.type='sine';
+      o.connect(g); g.connect(ctx.destination);
+      g.gain.setValueAtTime(0.001,ctx.currentTime+t);
+      g.gain.exponentialRampToValueAtTime(0.25,ctx.currentTime+t+0.02);
+      g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+t+0.15);
+      o.start(ctx.currentTime+t); o.stop(ctx.currentTime+t+0.16);
+    });
+  }catch(e){}
+}
+paint();
+
+/* اختصار لوحة المفاتيح: مسطرة = موضوع جديد */
+document.addEventListener('keydown',e=>{
+  if(e.code==='Space' && e.target.tagName!=='BUTTON'){ e.preventDefault(); generate(); }
+});
+</script>
+</body>
+</html>
